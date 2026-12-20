@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Serialization;
 using MediathekArrLib.Models;
 using MediathekArrLib.Models.Newznab;
+using MediathekArrLib.Utilities;
 using Microsoft.Extensions.Caching.Memory;
 using Guid = MediathekArrLib.Models.Newznab.Guid;
 
@@ -430,8 +431,8 @@ namespace MediathekArr.Services
         var formattedTitle = FormatTitle(parsedTitle);
         //var translatedTitle = TranslateTitle(formattedTitle, tvdbData);
         var translatedTitle = formattedTitle; // TODO see if translation is needed
-        var encodedTitle = Convert.ToBase64String(Encoding.UTF8.GetBytes(translatedTitle));
-        var encodedUrl = Convert.ToBase64String(Encoding.UTF8.GetBytes(url));
+        var encodedTitle = Base64Url.Encode(translatedTitle);
+        var encodedUrl = Base64Url.Encode(url);
 
         // Generate the full URL for the fake_nzb_download endpoint
         var fakeDownloadUrl = $"/api/fake_nzb_download?encodedUrl={encodedUrl}&encodedTitle={encodedTitle}";

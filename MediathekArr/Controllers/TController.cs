@@ -1,4 +1,5 @@
 using MediathekArr.Services;
+using MediathekArrLib.Utilities;
 using Microsoft.AspNetCore.Mvc;
 using System.Text;
 
@@ -82,11 +83,9 @@ public class TController(MediathekSearchService mediathekSearchService, ItemLook
         string decodedUrl;
         string decodedTitle;
         try
-            {
-            var base64EncodedBytesUrl = Convert.FromBase64String(encodedUrl);
-            decodedUrl = Encoding.UTF8.GetString(base64EncodedBytesUrl);
-            var base64EncodedBytesTitle = Convert.FromBase64String(encodedTitle);
-            decodedTitle = Encoding.UTF8.GetString(base64EncodedBytesTitle);
+        {
+            decodedUrl = Base64Url.Decode(encodedUrl);
+            decodedTitle = Base64Url.Decode(encodedTitle);
         }
         catch (FormatException)
         {

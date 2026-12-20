@@ -89,8 +89,8 @@ public partial class MediathekSearchFallbackHandler
         var formattedTitle = FormatTitle(parsedTitle);
         //var translatedTitle = TranslateTitle(formattedTitle, tvdbData);
         var translatedTitle = formattedTitle; // TODO see if translation is needed
-        var encodedTitle = Convert.ToBase64String(Encoding.UTF8.GetBytes(translatedTitle));
-        var encodedUrl = Convert.ToBase64String(Encoding.UTF8.GetBytes(url));
+        var encodedTitle = Base64Url.Encode(translatedTitle);
+        var encodedUrl = Base64Url.Encode(url);
 
         // Generate the full URL for the fake_nzb_download endpoint
         var fakeDownloadUrl = $"/api/fake_nzb_download?encodedUrl={encodedUrl}&encodedTitle={encodedTitle}";
